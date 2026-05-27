@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <title>出租汽车从业资格考试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 12px;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        }
+        
+        .header {
+            text-align: center;
+            padding: 16px 0;
+        }
+        
+        .header-icon {
+            font-size: 44px;
+            margin-bottom: 8px;
+        }
+        
+        .header h1 {
+            color: #1a1a2e;
+            font-size: 20px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 13px;
+        }
+        
+        .section-title {
+            color: #333;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+        
+        .exam-type {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .exam-btn {
+            flex: 1;
+            padding: 16px 10px;
+            border: 2px solid #e8e8e8;
+            border-radius: 14px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        
+        .exam-btn.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+        }
+        
+        .exam-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .exam-btn .icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+        
+        .exam-btn h3 {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 2px;
+            font-weight: 600;
+        }
+        
+        .exam-btn p {
+            color: #999;
+            font-size: 11px;
+        }
+        
+        .mode-options {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .mode-btn {
+            flex: 1;
+            padding: 14px 8px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .mode-btn.active {
+            border-color: #43a047;
+            background: linear-gradient(135deg, #f0fff0 0%, #e8f5e9 100%);
+            color: #43a047;
+        }
+        
+        .mode-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .count-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .count-btn {
+            flex: 1;
+            min-width: 60px;
+            padding: 12px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .count-btn.active {
+            border-color: #ff9800;
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            color: #ff9800;
+        }
+        
+        .count-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .start-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+        }
+        
+        .start-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .question-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .timer {
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+        
+        .timer.warning {
+            color: #ff9800;
+        }
+        
+        .timer.danger {
+            color: #e53935;
+        }
+        
+        .question-content {
+            font-size: 17px;
+            color: #1a1a2e;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option-item {
+            padding: 14px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: white;
+        }
+        
+        .option-item:active {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .option-item.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+        }
+        
+        .option-item.correct {
+            border-color: #43a047;
+            background: linear-gradient(135deg, #f0fff0 0%, #e8f5e9 100%);
+        }
+        
+        .option-item.wrong {
+            border-color: #e53935;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffebee 100%);
+        }
+        
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        
+        .option-item.selected .option-letter {
+            background: #667eea;
+            color: white;
+        }
+        
+        .option-item.correct .option-letter {
+            background: #43a047;
+            color: white;
+        }
+        
+        .option-item.wrong .option-letter {
+            background: #e53935;
+            color: white;
+        }
+        
+        .option-text {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.5;
+            padding-top: 4px;
+        }
+        
+        .answer-sheet {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .answer-sheet-btn {
+            padding: 10px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        
+        .answer-sheet-btn.answered {
+            border-color: #667eea;
+            background: #f0f4ff;
+            color: #667eea;
+        }
+        
+        .answer-sheet-btn.current {
+            border-color: #ff9800;
+            background: #fff8e1;
+            color: #ff9800;
+            transform: scale(1.05);
+        }
+        
+        .nav-btn {
+            padding: 14px 20px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-btn:active {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #43a047 0%, #2e7d32 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(67, 160, 71, 0.3);
+        }
+        
+        .submit-btn:active {
+            box-shadow: 0 2px 6px rgba(67, 160, 71, 0.2);
+        }
+        
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .score-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(#43a047 0deg, #667eea var(--score-deg), #f0f0f0 var(--score-deg));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .score-ring.inner {
+            width: 120px;
+            height: 120px;
+            background: white;
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .score-value {
+            font-size: 44px;
+            font-weight: 800;
+            color: #333;
+            line-height: 1;
+        }
+        
+        .score-label {
+            font-size: 13px;
+            color: #999;
+            margin-top: 4px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 16px 10px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f0f0 100%);
+            border-radius: 12px;
+        }
+        
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .result-badge {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .result-badge.success {
+            color: #43a047;
+        }
+        
+        .result-badge.fail {
+            color: #e53935;
+        }
+        
+        .result-badge h2 {
+            font-size: 22px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        
+        .result-badge p {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-align: center;
+        }
+        
+        .action-btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .action-btn.secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .wrong-item {
+            margin-bottom: 16px;
+            padding: 16px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffebee 100%);
+            border-radius: 12px;
+            border-left: 4px solid #e53935;
+        }
+        
+        .wrong-question {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        .wrong-answer {
+            font-size: 13px;
+            color: #e53935;
+            margin-bottom: 6px;
+            padding: 8px 10px;
+            background: white;
+            border-radius: 6px;
+        }
+        
+        .correct-answer {
+            font-size: 13px;
+            color: #43a047;
+            margin-bottom: 10px;
+            padding: 8px 10px;
+            background: white;
+            border-radius: 6px;
+        }
+        
+        .analysis {
+            font-size: 13px;
+            color: #666;
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+        
+        .feedback-card {
+            border: 3px solid;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+        
+        .feedback-card.correct {
+            border-color: #43a047;
+            background: #f0fff0;
+        }
+        
+        .feedback-card.wrong {
+            border-color: #e53935;
+            background: #fff5f5;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 380px) {
+            .header h1 {
+                font-size: 18px;
+            }
+            
+            .question-content {
+                font-size: 16px;
+            }
+            
+            .option-text {
+                font-size: 14px;
+            }
+            
+            .stats-grid {
+                gap: 8px;
+            }
+            
+            .stat-item {
+                padding: 14px 6px;
+            }
+            
+            .stat-value {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app"></div>
+
+    <script>
+        // ==================== 武汉区域考题数据（前50题示例）====================
+        const wuhanQuestionsData = [
+            { id: 1, content: "出租汽车驾驶员在运营过程中应当做到文明驾驶，下列哪项行为不符合要求？", options: ["遵守交通规则，不闯红灯", "按乘客要求随意变道", "礼让行人", "不酒后驾驶"], answer: 1, analysis: "出租汽车驾驶员在运营过程中应遵守交通规则，按规定路线行驶，不应随意变道。" },
+            { id: 2, content: "从业资格证的有效期为多少年？", options: ["3年", "5年", "6年", "10年"], answer: 2, analysis: "根据规定，出租汽车从业资格证的有效期为6年。" },
+            { id: 3, content: "出租汽车驾驶员在运营中应当携带哪些证件？", options: ["身份证", "从业资格证", "驾驶证", "以上都需要"], answer: 3, analysis: "出租汽车驾驶员在运营中应当随身携带从业资格证和驾驶证。" },
+            { id: 4, content: "乘客上车后，驾驶员应当首先做什么？", options: ["询问目的地", "系好安全带", "打开计价器", "确认乘客系好安全带"], answer: 3, analysis: "乘客上车后，驾驶员应当提醒并确认乘客系好安全带。" },
+            { id: 5, content: "出租汽车在道路上行驶时，最高时速不得超过多少公里？", options: ["60公里", "80公里", "100公里", "按规定限速行驶"], answer: 3, analysis: "出租汽车应当按道路限速标志行驶，不得超过规定时速。" },
+            { id: 6, content: "遇到乘客携带危险品乘车时，驾驶员应当怎么做？", options: ["拒绝载客", "提醒乘客小心", "正常载客", "加收费用"], answer: 0, analysis: "遇到乘客携带危险品乘车时，驾驶员应当拒绝载客。" },
+            { id: 7, content: "出租汽车驾驶员在运营中不得有哪些行为？", options: ["吸烟", "接打电话", "吃东西", "以上都是"], answer: 3, analysis: "出租汽车驾驶员在运营中不得吸烟、接打电话、吃东西等影响安全驾驶的行为。" },
+            { id: 8, content: "乘客下车时，驾驶员应当提醒乘客注意什么？", options: ["带好随身物品", "开车门注意安全", "拿好发票", "以上都是"], answer: 3, analysis: "乘客下车时，驾驶员应当提醒乘客带好随身物品、注意开门安全、拿好发票。" },
+            { id: 9, content: "出租汽车应当多久进行一次安全技术检验？", options: ["每年", "每两年", "每半年", "每季度"], answer: 0, analysis: "出租汽车应当每年进行一次安全技术检验。" },
+            { id: 10, content: "夜间行驶时，驾驶员应当如何使用灯光？", options: ["一直使用远光灯", "按规定使用灯光", "使用雾灯", "不开灯"], answer: 1, analysis: "夜间行驶时，驾驶员应当按规定使用灯光，会车时切换近光灯。" }
+        ];
+
+        // ==================== 全国公共科目考题数据（前50题示例）====================
+        const nationalQuestionsData = [
+            { id: 1, content: "出租汽车驾驶员从业资格包括巡游出租汽车驾驶员从业资格和网络预约出租汽车驾驶员从业资格等。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 2, content: "申请人若首次参加出租汽车驾驶员从业资格考试，其全国公共科目和区域科目考试可在不同的区域完成。", options: ["对", "错"], answer: 1, analysis: "正确答案：错" },
+            { id: 3, content: "投入运营的出租汽车车辆应当安装具有行驶记录功能的车辆卫星定位装置、应急报警装置。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 4, content: "根据国家关于深化出租汽车改革的要求，严禁出租汽车企业向驾驶员收取高额抵押金。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 5, content: "新增巡游出租汽车经营权全部实行无偿使用，但可以变更经营主体。", options: ["对", "错"], answer: 1, analysis: "正确答案：错" },
+            { id: 6, content: "城市人民政府要优先发展公共交通，适度发展出租汽车。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 7, content: "巡游出租汽车和网络预约出租汽车应实行错位发展和差异化经营。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 8, content: "取得从业资格证的出租汽车驾驶员，应当经出租汽车行政主管部门从业资格注册后，方可从事出租汽车客运服务。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 9, content: "网络预约出租汽车驾驶员的注册，通过出租汽车经营者向发证机关所在地出租汽车行政主管部门报备完成。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 10, content: "个体出租汽车经营者自己驾驶出租汽车从事经营活动的，不需要申请办理从业资格注册手续。", options: ["对", "错"], answer: 1, analysis: "正确答案：错" },
+            { id: 11, content: "出租汽车驾驶员从业资格全国公共科目考试成绩在全国范围有效。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 12, content: "出租汽车驾驶员取得从业资格后，并进行注册，方可从事出租汽车客运服务。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 13, content: "网约车平台公司暂停或者终止运营的，应当通告提供服务的车辆所有人和驾驶员。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 14, content: "网约车平台公司应与驾驶员签订劳动合同或者协议，明确双方的权利和义务。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" },
+            { id: 15, content: "使用年限达到8年但行驶里程未达到60万千米的网约车，应当退出经营。", options: ["对", "错"], answer: 0, analysis: "正确答案：对" }
+        ];
+
+        // ==================== 应用代码 ====================
+        let mockQuestions = [];
+        let selectedExam = 'wuhan';
+        let selectedMode = 'practice';
+        let selectedCount = 10;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let examQuestions = [];
+        let timeLeft = 300;
+        let timer = null;
+        let startTime = 0;
+
+        // 加载题目数据
+        function loadQuestionsData(examType) {
+            if (examType === 'wuhan') {
+                mockQuestions = wuhanQuestionsData;
+            } else {
+                mockQuestions = nationalQuestionsData;
+            }
+        }
+
+        // 渲染首页
+        function renderHome() {
+            const html = `
+                <div class="card">
+                    <div class="header">
+                        <div class="header-icon">🚕</div>
+                        <h1>出租汽车从业资格考试</h1>
+                        <p>微信版模拟考试系统</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="section-title">选择考试类型</div>
+                    <div class="exam-type">
+                        <div class="exam-btn ${selectedExam === 'wuhan' ? 'active' : ''}" onclick="selectExam('wuhan')">
+                            <div class="icon">📍</div>
+                            <h3>武汉区域考题</h3>
+                            <p>${wuhanQuestionsData.length}道题目</p>
+                        </div>
+                        <div class="exam-btn ${selectedExam === 'national' ? 'active' : ''}" onclick="selectExam('national')">
+                            <div class="icon">🇨🇳</div>
+                            <h3>全国公共科目</h3>
+                            <p>${nationalQuestionsData.length}道题目</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section-title">选择答题模式</div>
+                    <div class="mode-options">
+                        <div class="mode-btn ${selectedMode === 'practice' ? 'active' : ''}" onclick="selectMode('practice')">
+                            📚 练习模式
+                        </div>
+                        <div class="mode-btn ${selectedMode === 'sequential' ? 'active' : ''}" onclick="selectMode('sequential')">
+                            📖 顺序练习
+                        </div>
+                        <div class="mode-btn ${selectedMode === 'exam' ? 'active' : ''}" onclick="selectMode('exam')">
+                            📝 模拟考试
+                        </div>
+                    </div>
+                    
+                    <div class="section-title">选择题目数量</div>
+                    <div class="count-options">
+                        <div class="count-btn ${selectedCount === 10 ? 'active' : ''}" onclick="selectCount(10)">10题</div>
+                        <div class="count-btn ${selectedCount === 20 ? 'active' : ''}" onclick="selectCount(20)">20题</div>
+                        <div class="count-btn ${selectedCount === 50 ? 'active' : ''}" onclick="selectCount(50)">50题</div>
+                        <div class="count-btn ${selectedCount === 0 ? 'active' : ''}" onclick="selectCount(0)">全部</div>
+                    </div>
+                    
+                    <button class="start-btn" onclick="startExam()">
+                        🚀 开始${selectedMode === 'practice' ? '练习' : selectedMode === 'sequential' ? '顺序练习' : '考试'}
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <div class="section-title">使用说明</div>
+                    <p style="color: #666; font-size: 13px; line-height: 1.8;">
+                        1. <b>练习模式</b>：答错立即显示正确答案和解析<br>
+                        2. <b>顺序练习</b>：按顺序答题，答对自动下一题<br>
+                        3. <b>模拟考试</b>：限时5分钟，模拟真实考试环境<br>
+                        4. 点击答题卡可快速跳转题目
+                    </p>
+                </div>
+            `;
+            document.getElementById('app').innerHTML = html;
+        }
+
+        function selectExam(type) {
+            selectedExam = type;
+            loadQuestionsData(type);
+            renderHome();
+        }
+
+        function selectMode(mode) {
+            selectedMode = mode;
+            renderHome();
+        }
+
+        function selectCount(count) {
+            selectedCount = count;
+            renderHome();
+        }
+
+        function startExam() {
+            examQuestions = [...mockQuestions];
+            
+            if (selectedMode === 'exam') {
+                examQuestions = examQuestions.sort(() => Math.random() - 0.5);
+                const count = selectedCount === 0 ? examQuestions.length : Math.min(selectedCount, examQuestions.length);
+                examQuestions = examQuestions.slice(0, count);
+            } else {
+                const count = selectedCount === 0 ? examQuestions.length : Math.min(selectedCount, examQuestions.length);
+                examQuestions = examQuestions.slice(0, count);
+            }
+            
+            currentQuestionIndex = 0;
+            userAnswers = new Array(examQuestions.length).fill(null);
+            startTime = Date.now();
+            timeLeft = 300;
+            startTimer();
+            renderExam();
+        }
+
+        function startTimer() {
+            if (selectedMode !== 'exam') return;
+            
+            if (timer) clearInterval(timer);
+            timer = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    submitExam();
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerEl = document.querySelector('.timer');
+            if (timerEl) {
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                timerEl.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                timerEl.className = 'timer' + (timeLeft <= 60 ? ' danger' : timeLeft <= 120 ? ' warning' : '');
+            }
+        }
+
+        function renderExam() {
+            const question = examQuestions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / examQuestions.length) * 100;
+            
+            const timerHtml = selectedMode === 'exam' ? 
+                `<div class="timer">${formatTime(timeLeft)}</div>` :
+                `<div style="font-size: 13px; color: #999;">练习模式</div>`;
+            
+            const html = `
+                <div class="card">
+                    <div class="question-header">
+                        <div class="question-number">${currentQuestionIndex + 1} / ${examQuestions.length}</div>
+                        ${timerHtml}
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                    
+                    <div class="question-content">${question.content}</div>
+                    
+                    <div class="options-list">
+                        ${question.options.map((opt, idx) => `
+                            <div class="option-item ${userAnswers[currentQuestionIndex] === idx ? 'selected' : ''}" 
+                                 onclick="selectAnswer(${idx})">
+                                <span class="option-letter">${String.fromCharCode(65 + idx)}</span>
+                                <span class="option-text">${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;">
+                        <button class="nav-btn submit-btn" onclick="submitExam()">✓ 提交答案</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="section-title">答题卡</div>
+                    <div class="answer-sheet">
+                        ${examQuestions.map((_, idx) => `
+                            <div class="answer-sheet-btn ${userAnswers[idx] !== null ? 'answered' : ''} ${idx === currentQuestionIndex ? 'current' : ''}" 
+                                 onclick="jumpToQuestion(${idx})">${idx + 1}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('app').innerHTML = html;
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function selectAnswer(index) {
+            userAnswers[currentQuestionIndex] = index;
+            const question = examQuestions[currentQuestionIndex];
+            
+            if (selectedMode === 'practice' || selectedMode === 'sequential') {
+                if (index !== question.answer) {
+                    showFeedback(false, question, index);
+                    return;
+                }
+                
+                if (currentQuestionIndex < examQuestions.length - 1) {
+                    currentQuestionIndex++;
+                    renderExam();
+                } else {
+                    showComplete();
+                }
+            } else {
+                renderExam();
+            }
+        }
+
+        function showFeedback(isCorrect, question, userAnswerIndex) {
+            const isLast = currentQuestionIndex === examQuestions.length - 1;
+            
+            const html = `
+                <div class="card feedback-card ${isCorrect ? 'correct' : 'wrong'}">
+                    <div style="text-align: center; margin-bottom: 16px;">
+                        <div style="font-size: 40px; margin-bottom: 8px;">${isCorrect ? '✅' : '❌'}</div>
+                        <h2 style="font-size: 18px; color: ${isCorrect ? '#43a047' : '#e53935'};">${isCorrect ? '答对了！' : '答错了！'}</h2>
+                    </div>
+                    
+                    <div style="background: white; padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+                        <div style="font-size: 12px; color: #e53935; margin-bottom: 4px;">你的答案</div>
+                        <div style="font-size: 14px; color: #333;">${String.fromCharCode(65 + userAnswerIndex)}. ${question.options[userAnswerIndex]}</div>
+                    </div>
+                    
+                    <div style="background: white; padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+                        <div style="font-size: 12px; color: #43a047; margin-bottom: 4px;">正确答案</div>
+                        <div style="font-size: 14px; color: #333;">${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}</div>
+                    </div>
+                    
+                    <div style="background: white; padding: 12px; border-radius: 8px; margin-bottom: 16px;">
+                        <div style="font-size: 12px; color: #667eea; margin-bottom: 4px;">💡 解析</div>
+                        <div style="font-size: 14px; color: #333; line-height: 1.5;">${question.analysis}</div>
+                    </div>
+                    
+                    <button class="start-btn" onclick="${isLast ? 'showComplete()' : 'nextQuestion()'}">
+                        ${isLast ? '完成练习' : '下一题'}
+                    </button>
+                </div>
+            `;
+            document.getElementById('app').innerHTML = html;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < examQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderExam();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentQuestionIndex = index;
+            renderExam();
+        }
+
+        function showComplete() {
+            const html = `
+                <div class="card" style="text-align: center; padding: 40px 20px;">
+                    <div style="font-size: 56px; margin-bottom: 16px;">🎉</div>
+                    <h2 style="color: #43a047; font-size: 22px; margin-bottom: 12px;">练习完成！</h2>
+                    <p style="color: #666; font-size: 15px; margin-bottom: 24px;">
+                        已完成 ${examQuestions.length} 道题目
+                    </p>
+                    <div class="action-buttons">
+                        <button class="action-btn primary" onclick="startExam()">再来一次</button>
+                        <button class="action-btn secondary" onclick="goHome()">返回首页</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('app').innerHTML = html;
+        }
+
+        function submitExam() {
+            if (timer) clearInterval(timer);
+            
+            const correctCount = userAnswers.reduce((count, answer, idx) => {
+                return count + (answer === examQuestions[idx].answer ? 1 : 0);
+            }, 0);
+            const score = Math.round((correctCount / examQuestions.length) * 100);
+            const timeUsed = Math.floor((Date.now() - startTime) / 1000);
+            const mins = Math.floor(timeUsed / 60);
+            const secs = timeUsed % 60;
+            
+            const isPassed = score >= 80;
+            
+            const html = `
+                <div class="card">
+                    <div class="result-badge ${isPassed ? 'success' : 'fail'}">
+                        <h2>${isPassed ? '🎉 恭喜通过！' : '😅 继续加油！'}</h2>
+                        <p>${isPassed ? '你的表现非常出色！' : '再接再厉，下次一定能通过！'}</p>
+                    </div>
+                    
+                    <div class="score-circle">
+                        <div class="score-ring" style="--score-deg: ${score * 3.6}deg">
+                            <div class="score-ring inner">
+                                <div class="score-value">${score}</div>
+                                <div class="score-label">分</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">${correctCount}/${examQuestions.length}</div>
+                            <div class="stat-label">正确题数</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${score}%</div>
+                            <div class="stat-label">正确率</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${mins}'${secs}"</div>
+                            <div class="stat-label">用时</div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn secondary" onclick="reviewWrong()">📋 查看错题</button>
+                        <button class="action-btn primary" onclick="goHome()">🏠 返回首页</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('app').innerHTML = html;
+        }
+
+        function reviewWrong() {
+            const wrongQuestions = examQuestions.filter((q, idx) => userAnswers[idx] !== q.answer);
+            
+            if (wrongQuestions.length === 0) {
+                alert('🎉 太棒了！没有错题！');
+                return;
+            }
+            
+            let html = `
+                <div class="card">
+                    <h2 style="color: #333; margin-bottom: 16px; font-size: 18px;">📝 错题回顾 (${wrongQuestions.length}题)</h2>
+            `;
+            
+            wrongQuestions.forEach((q, idx) => {
+                const userIdx = userAnswers[examQuestions.indexOf(q)];
+                html += `
+                    <div class="wrong-item">
+                        <div style="font-size: 12px; color: #667eea; margin-bottom: 6px; font-weight: 600;">错题 ${idx + 1}</div>
+                        <div class="wrong-question">${q.content}</div>
+                        <div class="wrong-answer">❌ 你的答案：${String.fromCharCode(65 + userIdx)}. ${q.options[userIdx]}</div>
+                        <div class="correct-answer">✅ 正确答案：${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}</div>
+                        <div class="analysis"><strong>💡 解析：</strong>${q.analysis}</div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                    <button class="start-btn" style="margin-top: 16px;" onclick="goHome()">返回首页</button>
+                </div>
+            `;
+            document.getElementById('app').innerHTML = html;
+        }
+
+        function goHome() {
+            if (timer) clearInterval(timer);
+            renderHome();
+        }
+
+        // 初始化
+        loadQuestionsData(selectedExam);
+        renderHome();
+    </script>
+</body>
+</html>
